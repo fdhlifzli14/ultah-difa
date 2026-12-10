@@ -1,4 +1,9 @@
+<!doctype html>
+<html lang="id">
+<head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0708">
 <title>Pemutaran Perdana</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +21,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{height:100%}
+html,body{height:100%; -webkit-text-size-adjust:100%; text-size-adjust:100%; overscroll-behavior:none}
 body{margin:0; overflow:hidden; background-color:var(--black); color:var(--cream); font-family:var(--f-body); font-size:1rem; line-height:1.6}
 p{margin:0}
 .gutter{padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
@@ -42,7 +47,7 @@ p{margin:0}
 
 /* ---------- adegan ---------- */
 .scene{
-  position:fixed; inset:0; z-index:10; display:flex; overflow-y:auto; opacity:0; visibility:hidden;
+  position:fixed; inset:0; -webkit-overflow-scrolling:touch; z-index:10; display:flex; overflow-y:auto; opacity:0; visibility:hidden;
   padding-block:3.4rem 2rem; transition:opacity .8s ease, visibility 0s linear .8s;
   background:radial-gradient(90% 60% at 50% 0%, #2a0d16 0%, var(--black) 70%);
 }
@@ -208,7 +213,7 @@ p{margin:0}
 
 /* ---------- kredit ---------- */
 #s-credits{display:block; padding:0; overflow-y:auto; background:#050304; -webkit-overflow-scrolling:touch}
-.cr{max-width:30rem; margin-inline:auto; text-align:center; padding-block:100vh 3rem; padding-left:max(18px, env(safe-area-inset-left,0px)); padding-right:max(18px, env(safe-area-inset-right,0px))}
+.cr{max-width:30rem; margin-inline:auto; text-align:center; padding-block:100vh 3rem; padding-block:100dvh 3rem; padding-left:max(18px, env(safe-area-inset-left,0px)); padding-right:max(18px, env(safe-area-inset-right,0px))}
 .cr .t{font-size:clamp(2.8rem,13vw,4.4rem); color:var(--gold); text-shadow:0 2px 14px #000,0 0 4px #000}
 .cr .eyebrow{font-size:.95rem; color:#f3d38f; text-shadow:0 2px 8px #000}
 #s-credits.roll{overflow:hidden}
@@ -225,7 +230,7 @@ p{margin:0}
 .credtop{position:fixed; left:0; right:0; top:0; z-index:9; height:calc(env(safe-area-inset-top,0px) + 3rem); background:linear-gradient(180deg,#050304,transparent); pointer-events:none}
 
 /* ---------- video ---------- */
-.vframe{position:relative; height:min(54vh,29rem); aspect-ratio:9/16; max-width:100%; border:2px solid var(--gold); border-radius:.7rem; overflow:hidden; background:#000; box-shadow:0 0 0 5px var(--black), 0 0 0 6.5px rgba(232,190,102,.5), 0 24px 60px rgba(0,0,0,.75), 0 0 50px rgba(232,190,102,.15)}
+.vframe{position:relative; height:min(54vh,29rem); height:min(54dvh,29rem); aspect-ratio:9/16; max-width:100%; border:2px solid var(--gold); border-radius:.7rem; overflow:hidden; background:#000; box-shadow:0 0 0 5px var(--black), 0 0 0 6.5px rgba(232,190,102,.5), 0 24px 60px rgba(0,0,0,.75), 0 0 50px rgba(232,190,102,.15)}
 .vframe video{display:block; width:100%; height:100%; object-fit:contain; background:#000}
 .vhint{font-size:.9rem; color:var(--dim)}
 
@@ -273,6 +278,20 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important}
   .grain{display:none}
+}
+
+/* ---------- penyesuaian layar HP ---------- */
+img,video,svg,canvas{max-width:100%}
+@media (max-width:380px){
+  .snd{font-size:.7rem; padding:.25rem .6rem}
+  .cr .letter{font-size:1.3rem}
+  .qq{font-size:1.45rem}
+  .bnote,.pans p{font-size:1.3rem}
+}
+@media (max-height:560px) and (orientation:landscape){
+  .scene{padding-block:3rem 1rem}
+  .poster{width:min(40vw,14rem)}
+  .vframe{height:min(70dvh,20rem)}
 }
 </style>
 
